@@ -1,0 +1,543 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.bn{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.06em;text-transform:uppercase;}
+.bsub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:.07em;text-transform:uppercase;}
+.mr{text-align:right;}.mn{font-size:12px;font-weight:500;}.mt{font-size:10px;color:#C4933F;letter-spacing:.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 14px;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.pg{display:none;padding:1.25rem;}.pg.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;}
+.bs{background:var(--color-background-success);color:var(--color-text-success);}
+.bw{background:var(--color-background-warning);color:var(--color-text-warning);}
+.bd{background:var(--color-background-danger);color:var(--color-text-danger);}
+.bi{background:var(--color-background-info);color:var(--color-text-info);}
+.bn2{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.bg2{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.25rem;}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.blk{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt2{font-size:12px;font-weight:500;margin-bottom:3px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.6;}
+.sec{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:16px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,.3);}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-secondary);width:155px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.alrt{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.ac{flex:1;}.at{font-size:12px;font-weight:500;margin-bottom:2px;}.ad{font-size:11px;line-height:1.5;}
+.ai{background:var(--color-background-info);}.ai .abar{background:var(--color-text-info);}.ai .at,.ai .ad{color:var(--color-text-info);}
+.as2{background:var(--color-background-success);}.as2 .abar{background:var(--color-text-success);}.as2 .at,.as2 .ad{color:var(--color-text-success);}
+.aw{background:var(--color-background-warning);}.aw .abar{background:var(--color-text-warning);}.aw .at,.aw .ad{color:var(--color-text-warning);}
+.pbw{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:6px;overflow:hidden;}
+.pb{height:6px;border-radius:3px;}
+.appetite-zero{background:var(--color-text-success);}
+.appetite-low{background:var(--color-text-info);}
+.appetite-med{background:var(--color-text-warning);}
+.appetite-high{background:var(--color-text-danger);}
+.sig-row{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;}
+.sig-box{flex:1;min-width:140px;border-top:0.5px solid var(--color-border-secondary);padding-top:8px;}
+.sig-name{font-size:12px;font-weight:500;}.sig-role{font-size:11px;color:var(--color-text-secondary);}.sig-date{font-size:11px;color:var(--color-text-secondary);margin-top:2px;}
+.appetite-chip{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;}
+.ac-zero{background:var(--color-background-success);color:var(--color-text-success);}
+.ac-low{background:var(--color-background-info);color:var(--color-text-info);}
+.ac-med{background:var(--color-background-warning);color:var(--color-text-warning);}
+.ac-high{background:var(--color-background-danger);color:var(--color-text-danger);}
+.theme-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;}
+.theme-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px;}
+.theme-title{font-size:13px;font-weight:500;margin-bottom:3px;}
+.theme-sub{font-size:11px;color:var(--color-text-secondary);margin-bottom:8px;}
+.theme-detail{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.theme-appetite{margin-top:8px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary);}
+.ta-label{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:4px;}
+.breach-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.breach-row:last-child{border-bottom:none;}
+.br-sev{width:5px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.bs-z{background:var(--color-text-success);}
+.bs-l{background:var(--color-text-info);}
+.bs-m{background:var(--color-text-warning);}
+.bs-h{background:var(--color-text-danger);}
+.br-body{flex:1;}
+.br-title{font-size:12px;font-weight:500;margin-bottom:2px;}
+.br-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.4;}
+.tolerance-band{border-radius:var(--border-radius-md);padding:12px;margin-bottom:8px;}
+.tb-green{background:var(--color-background-success);}
+.tb-amber{background:var(--color-background-warning);}
+.tb-red{background:var(--color-background-danger);}
+.tb-dark{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);}
+.tb-title{font-size:12px;font-weight:500;margin-bottom:3px;}
+.tb-green .tb-title{color:var(--color-text-success);}
+.tb-amber .tb-title{color:var(--color-text-warning);}
+.tb-red .tb-title{color:var(--color-text-danger);}
+.tb-dark .tb-title{color:var(--color-text-primary);}
+.tb-body{font-size:11px;line-height:1.5;}
+.tb-green .tb-body{color:var(--color-text-success);}
+.tb-amber .tb-body{color:var(--color-text-warning);}
+.tb-red .tb-body{color:var(--color-text-danger);}
+.tb-dark .tb-body{color:var(--color-text-secondary);}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Risk appetite and strategy — risk appetite statement, risk tolerance thresholds, and strategic risk themes — Divan Gerber Head of GRC</h2>
+
+<div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="logo">DG</div>
+    <div>
+      <div class="bn">Risk appetite and strategy</div>
+      <div class="bsub">Appetite statement · Tolerance thresholds · Strategic risk themes</div>
+    </div>
+  </div>
+  <div class="mr"><div class="mn">Divan Gerber</div><div class="mt">Head of GRC</div></div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showRA('overview')">Overview</div>
+  <div class="nt" onclick="showRA('statement')">Appetite statement</div>
+  <div class="nt" onclick="showRA('thresholds')">Tolerance thresholds</div>
+  <div class="nt" onclick="showRA('themes')">Strategic risk themes</div>
+  <div class="nt" onclick="showRA('cascade')">Appetite cascade</div>
+  <div class="nt" onclick="showRA('monitoring')">Monitoring and breach</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="ra-overview" class="pg active">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk appetite framework</div>
+      <div class="ps">Board approved · Annual review · Owner: Divan Gerber · Cascades from Board to every business unit · ISO 31000 aligned · FY 2025</div>
+    </div>
+    <span class="bdg bs">Board approved — Jan 2025</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Risk categories</div><div class="mv">8</div><div class="md">Fully articulated</div></div>
+    <div class="met"><div class="ml">Zero appetite risks</div><div class="mv">4</div><div class="md dn">Hard boundaries — no exceptions</div></div>
+    <div class="met"><div class="ml">KRI thresholds set</div><div class="mv">24</div><div class="md">Green / amber / red</div></div>
+    <div class="met"><div class="ml">Active appetite breaches</div><div class="mv">2</div><div class="md dn">IRP and POPIA — in remediation</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Appetite by risk category — at a glance</span></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Regulatory and compliance risk</span><span class="appetite-chip ac-zero">Zero tolerance</span></div><div class="pbw"><div class="pb appetite-zero" style="width:5%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Financial crime and AML risk</span><span class="appetite-chip ac-zero">Zero tolerance</span></div><div class="pbw"><div class="pb appetite-zero" style="width:5%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Conduct and ethics risk</span><span class="appetite-chip ac-zero">Zero tolerance</span></div><div class="pbw"><div class="pb appetite-zero" style="width:5%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Privacy and data protection risk</span><span class="appetite-chip ac-zero">Zero tolerance</span></div><div class="pbw"><div class="pb appetite-zero" style="width:5%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Operational risk</span><span class="appetite-chip ac-low">Low appetite</span></div><div class="pbw"><div class="pb appetite-low" style="width:25%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Technology and cyber risk</span><span class="appetite-chip ac-low">Low appetite</span></div><div class="pbw"><div class="pb appetite-low" style="width:25%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Investment and market risk</span><span class="appetite-chip ac-med">Moderate appetite</span></div><div class="pbw"><div class="pb appetite-med" style="width:55%;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;"><span>Strategic and business risk</span><span class="appetite-chip ac-med">Moderate appetite</span></div><div class="pbw"><div class="pb appetite-med" style="width:55%;"></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">The appetite framework — how it works</span></div>
+      <div class="blk"><div class="bt2">Board sets the appetite — GRC operationalises it</div><div class="bb">The Board approves the risk appetite statement annually. Divan Gerber translates the Board's appetite into specific measurable thresholds (tolerance limits) for each risk category. These thresholds flow into the KRI dashboard and the Group Risk Register residual ratings. Any risk exceeding the appetite must have a Board-approved treatment plan.</div></div>
+      <div class="blk"><div class="bt2">Appetite ≠ tolerance</div><div class="bb">Risk appetite is the Board's stated preference — how much risk the Group is willing to take in pursuit of its objectives. Risk tolerance is the quantified boundary — the specific, measurable threshold beyond which action is required. Together they form the appetite framework: appetite provides direction, tolerance provides the tripwire.</div></div>
+      <div class="blk"><div class="bt2">Zero appetite means zero exceptions</div><div class="bb">Where the Board has stated zero appetite for a risk category, there are no exceptions — not for commercial opportunity, client pressure, or operational convenience. Any actual or near exposure in a zero-appetite category is treated as a priority incident and reported to the ARC immediately.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- APPETITE STATEMENT -->
+<div id="ra-statement" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk appetite statement</div>
+      <div class="ps">Formal statement approved by the Board of Directors · January 2025 · Replaces FY 2024 statement · Owner: Divan Gerber · Annual review by ARC</div>
+    </div>
+    <span class="bdg bs">Board approved — Jan 2025</span>
+  </div>
+
+  <div class="card">
+    <div style="text-align:center;padding:1rem 0 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.25rem;">
+      <div style="font-size:10px;color:var(--color-text-secondary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">Group Holdings (Pty) Ltd</div>
+      <div style="font-size:17px;font-weight:500;margin-bottom:4px;">Risk appetite statement</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);">Financial year 2025 · Board approved 15 January 2025</div>
+    </div>
+
+    <div class="sec">Overarching appetite philosophy</div>
+    <div style="font-size:12px;line-height:1.8;color:var(--color-text-primary);margin-bottom:1rem;padding:12px 16px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:3px solid #C4933F;">
+      The Board of Directors of Group Holdings (Pty) Ltd is committed to operating a financially sound, ethically governed, and fully compliant financial services group. We accept that operating in a regulated environment requires the assumption of certain controlled risks in pursuit of our commercial objectives. We do not, however, accept any risk that threatens the integrity of our regulatory licences, the trust of our clients, or the financial security of the pension fund members we serve. Our risk appetite is anchored in the belief that sustainable commercial success and rigorous risk management are inseparable — not competing — objectives.
+    </div>
+
+    <div class="sec">Zero tolerance categories — hard boundaries</div>
+    <div class="two" style="margin-bottom:1rem;">
+      <div>
+        <div style="padding:12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);margin-bottom:8px;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:4px;">Regulatory and compliance risk</div>
+          <div style="font-size:11px;color:var(--color-text-danger);line-height:1.5;">The Board has zero appetite for any wilful breach of applicable laws, regulations, or licence conditions — including CISCA, FICA, the Pension Funds Act, POPIA, and SARB requirements. Accidental breaches must be self-reported immediately and remediated without delay. No commercial consideration justifies non-disclosure of a regulatory breach.</div>
+        </div>
+        <div style="padding:12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:4px;">Financial crime and AML risk</div>
+          <div style="font-size:11px;color:var(--color-text-danger);line-height:1.5;">The Board has zero appetite for facilitating, enabling, or ignoring money laundering, terrorist financing, sanctions evasion, or fraud. Every suspicious transaction must be reported. No client relationship is of sufficient commercial value to justify AML non-compliance. The Group will terminate client relationships where AML risk cannot be adequately managed.</div>
+        </div>
+      </div>
+      <div>
+        <div style="padding:12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);margin-bottom:8px;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:4px;">Conduct and ethics risk</div>
+          <div style="font-size:11px;color:var(--color-text-danger);line-height:1.5;">The Board has zero appetite for dishonesty, fraud, bribery, corruption, or deliberate misconduct by any employee or director. The Group will not tolerate cultural environments that pressure staff to act unethically, suppress concerns, or conceal problems. Substantiated conduct violations lead to disciplinary action regardless of seniority.</div>
+        </div>
+        <div style="padding:12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:4px;">Privacy and data protection risk</div>
+          <div style="font-size:11px;color:var(--color-text-danger);line-height:1.5;">The Board has zero appetite for deliberate or reckless misuse of personal information entrusted to the Group by clients, employees, or pension fund members. All personal information must be processed lawfully, transparently, and securely. Data breaches must be reported to the Information Regulator within 72 hours of detection.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Low appetite categories — tightly managed</div>
+    <div class="two" style="margin-bottom:1rem;">
+      <div style="padding:12px;background:var(--color-background-info);border-radius:var(--border-radius-md);">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-info);margin-bottom:4px;">Operational risk</div>
+        <div style="font-size:11px;color:var(--color-text-info);line-height:1.5;">The Board has a low appetite for operational disruptions, system failures, or process errors that affect client service quality, regulatory reporting accuracy, or pension fund administration. While some operational risk is inherent in any business, we expect robust controls, tested business continuity plans, and rapid incident response. Loss events above R500K require Board notification.</div>
+      </div>
+      <div style="padding:12px;background:var(--color-background-info);border-radius:var(--border-radius-md);">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-info);margin-bottom:4px;">Technology and cyber risk</div>
+        <div style="font-size:11px;color:var(--color-text-info);line-height:1.5;">The Board has a low appetite for cyber risk given the sensitivity of client financial and personal data held by the Group. We require a current, tested Incident Response Plan, MFA on all systems, timely security patching, and annual independent penetration testing (from FY 2026). A confirmed cyber breach affecting client data is a Board-level event.</div>
+      </div>
+    </div>
+
+    <div class="sec">Moderate appetite categories — commercially balanced</div>
+    <div class="two" style="margin-bottom:1rem;">
+      <div style="padding:12px;background:var(--color-background-warning);border-radius:var(--border-radius-md);">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-warning);margin-bottom:4px;">Investment and market risk</div>
+        <div style="font-size:11px;color:var(--color-text-warning);line-height:1.5;">The Board accepts moderate investment and market risk as a necessary component of delivering competitive returns to investors and pension fund members. All investment risk must remain within the parameters of the Investment Policy Statement and Regulation 28. The Group does not accept speculative investment risk or concentration exposures exceeding IPS limits.</div>
+      </div>
+      <div style="padding:12px;background:var(--color-background-warning);border-radius:var(--border-radius-md);">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-warning);margin-bottom:4px;">Strategic and business risk</div>
+        <div style="font-size:11px;color:var(--color-text-warning);line-height:1.5;">The Board accepts moderate strategic risk in pursuit of sustainable growth — including new product development, market expansion, and technology investment. Strategic risk decisions require ExCo approval and GRC impact assessment. The Board will not accept strategic risks whose downside could impair the Group's solvency, regulatory standing, or fiduciary obligations to pension fund members.</div>
+      </div>
+    </div>
+
+    <div class="sec">Reputational risk — cross-cutting</div>
+    <div style="padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:1rem;font-size:11px;color:var(--color-text-secondary);line-height:1.6;">
+      <strong style="font-size:12px;color:var(--color-text-primary);">The Board has a low appetite for reputational risk across all categories.</strong> Reputational risk is not a standalone category — it is the consequence of failures in any other category. A regulatory breach, an AML failure, a data breach, or a serious conduct incident all produce reputational consequences that damage client trust, regulator confidence, and the Group's ability to operate effectively. Every risk decision must include an assessment of its reputational implications. The Board expects management to ask not only "is it legal?" but "would we be comfortable if this appeared on the front page of a financial newspaper?"
+    </div>
+
+    <div class="sig-row">
+      <div class="sig-box"><div class="sig-name">Board Chair</div><div class="sig-role">On behalf of the Board of Directors</div><div class="sig-date">15 January 2025</div></div>
+      <div class="sig-box"><div class="sig-name">Dr. N. Sithole</div><div class="sig-role">ARC Chair — endorsed</div><div class="sig-date">15 January 2025</div></div>
+      <div class="sig-box"><div class="sig-name">S. Dlamini</div><div class="sig-role">CEO — acknowledged</div><div class="sig-date">15 January 2025</div></div>
+      <div class="sig-box"><div class="sig-name">Divan Gerber</div><div class="sig-role">Head of GRC — operational responsibility</div><div class="sig-date">15 January 2025</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOLERANCE THRESHOLDS -->
+<div id="ra-thresholds" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk tolerance thresholds</div>
+      <div class="ps">Quantified limits derived from the Board risk appetite statement · Owner: Divan Gerber · KRI thresholds linked · Breach triggers escalation protocol · FY 2025</div>
+    </div>
+    <span class="bdg bs">FY 2025 — Board approved</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Appetite translated into measurable thresholds</div>
+      <div class="ad">The risk appetite statement tells you the direction — tolerance thresholds tell you the exact number. Each threshold has three bands: green (within appetite, no action required), amber (approaching the limit, heightened monitoring and management action required), and red (limit breached, mandatory escalation and remediation). Every threshold feeds into a KRI in the monthly dashboard.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Regulatory and compliance tolerance thresholds</span><span class="appetite-chip ac-zero">Zero tolerance</span></div>
+    <table class="tbl">
+      <thead><tr><th>Threshold</th><th>Green (within appetite)</th><th>Amber (approaching limit)</th><th>Red (breach — escalate immediately)</th><th>Current status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-size:11px;font-weight:500;">Regulatory submission timeliness</td><td style="font-size:11px;">100% of submissions filed on or before due date</td><td style="font-size:11px;">N/A — no partial tolerance. Any late submission is immediately red.</td><td style="font-size:11px;">Any submission filed after its regulatory due date</td><td><span class="bdg bs">100% — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Material regulatory breaches</td><td style="font-size:11px;">0 material breaches in any rolling 12-month period</td><td style="font-size:11px;">1 minor breach — self-reported and remediated within 30 days</td><td style="font-size:11px;">1 material breach OR any unself-reported breach OR 2+ minor breaches</td><td><span class="bdg bs">0 material breaches — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">FSCA Key Individual compliance</td><td style="font-size:11px;">100% of KIs approved, CPD current, F&P met</td><td style="font-size:11px;">1 KI with CPD shortfall being remediated within 30 days</td><td style="font-size:11px;">Any KI non-compliant beyond 30 days, or any unapproved KI in role</td><td><span class="bdg bw">1 KI CPD shortfall — amber (Aug 2025)</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Regulatory inspection outcome</td><td style="font-size:11px;">Satisfactory outcome, zero formal findings</td><td style="font-size:11px;">Minor observations with agreed remediation plan</td><td style="font-size:11px;">Formal finding, enforcement notice, or penalty issued</td><td><span class="bdg bs">Satisfactory — Feb 2025 inspection</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Financial crime and AML tolerance thresholds</span><span class="appetite-chip ac-zero">Zero tolerance</span></div>
+    <table class="tbl">
+      <thead><tr><th>Threshold</th><th>Green</th><th>Amber</th><th>Red</th><th>Current status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-size:11px;font-weight:500;">CDD compliance rate</td><td style="font-size:11px;">100% active clients with current CDD on file</td><td style="font-size:11px;">1–10 clients with lapsed or incomplete CDD, remediation plan active</td><td style="font-size:11px;">More than 10 clients without current CDD OR any high-risk client without EDD</td><td><span class="bdg bw">12 clients — amber (Aug target)</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">STR filing timeliness</td><td style="font-size:11px;">100% of STRs filed within 15 days of suspicion</td><td style="font-size:11px;">N/A — any STR filed after 15 days is immediately a red breach</td><td style="font-size:11px;">Any STR filed after the 15-day statutory deadline</td><td><span class="bdg bs">100% — 3 of 3 filed on time</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Sanctions confirmed hits</td><td style="font-size:11px;">0 confirmed dealings with sanctioned parties</td><td style="font-size:11px;">N/A — any confirmed sanctions hit is immediately red</td><td style="font-size:11px;">Any confirmed dealing with a designated person or entity</td><td><span class="bdg bs">0 confirmed hits YTD — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">AML training completion</td><td style="font-size:11px;">≥98% of all staff trained annually</td><td style="font-size:11px;">90–97% completion — active escalation to HR underway</td><td style="font-size:11px;">Below 90% completion at the training deadline</td><td><span class="bdg bw">88% — amber (31 Jul deadline)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Operational and technology tolerance thresholds</span><span class="appetite-chip ac-low">Low appetite</span></div>
+    <table class="tbl">
+      <thead><tr><th>Threshold</th><th>Green</th><th>Amber</th><th>Red</th><th>Current status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-size:11px;font-weight:500;">Operational loss — annual</td><td style="font-size:11px;">Below R2.5M net of insurance</td><td style="font-size:11px;">R2.5M–R7.5M — CFO and GRC review</td><td style="font-size:11px;">Above R7.5M — immediate Board notification</td><td><span class="bdg bs">R1.2M YTD — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Cyber IRP — days since last test</td><td style="font-size:11px;">Tested within past 12 months</td><td style="font-size:11px;">12–18 months since last test</td><td style="font-size:11px;">More than 18 months since last test</td><td><span class="bdg bd">540 days — red (refresh due 31 Jul)</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Critical security patch SLA</td><td style="font-size:11px;">≥98% of critical patches applied within 7 days</td><td style="font-size:11px;">90–97% compliance with patch SLA</td><td style="font-size:11px;">Below 90% patch compliance OR any critical patch outstanding 30+ days</td><td><span class="bdg bs">97% — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Third-party DDQ currency</td><td style="font-size:11px;">100% of critical suppliers with DDQ reviewed in past 12 months</td><td style="font-size:11px;">1–2 critical suppliers with overdue DDQ, remediation active</td><td style="font-size:11px;">3+ critical suppliers without current DDQ OR any Tier 1 supplier without DDQ</td><td><span class="bdg bw">3 overdue — amber (Sep target)</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">System uptime — GRC critical systems</td><td style="font-size:11px;">≥99.5% uptime per month</td><td style="font-size:11px;">99.0–99.5% uptime</td><td style="font-size:11px;">Below 99.0% uptime OR any unplanned outage exceeding 4 hours</td><td><span class="bdg bs">99.7% — green</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Investment tolerance thresholds — Regulation 28</span><span class="appetite-chip ac-med">Moderate appetite</span></div>
+    <table class="tbl">
+      <thead><tr><th>Asset class</th><th>Reg 28 limit</th><th>IPS limit</th><th>Amber trigger</th><th>Red trigger (breach)</th><th>Current</th></tr></thead>
+      <tbody>
+        <tr><td style="font-size:11px;font-weight:500;">Equity — total</td><td style="font-family:var(--font-mono);font-size:11px;">75%</td><td style="font-family:var(--font-mono);font-size:11px;">72%</td><td style="font-size:11px;">≥90% of IPS limit (65%)</td><td style="font-size:11px;">Exceeds IPS limit (72%)</td><td><span class="bdg bs">68% — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Property — total</td><td style="font-family:var(--font-mono);font-size:11px;">25%</td><td style="font-family:var(--font-mono);font-size:11px;">20%</td><td style="font-size:11px;">≥90% of IPS limit (18%)</td><td style="font-size:11px;">Exceeds IPS limit (20%)</td><td><span class="bdg bw">22% — amber</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Offshore — total</td><td style="font-family:var(--font-mono);font-size:11px;">45%</td><td style="font-family:var(--font-mono);font-size:11px;">35%</td><td style="font-size:11px;">≥90% of IPS limit (31.5%)</td><td style="font-size:11px;">Exceeds IPS limit (35%)</td><td><span class="bdg bs">28% — green</span></td></tr>
+        <tr><td style="font-size:11px;font-weight:500;">Single unlisted issuer</td><td style="font-family:var(--font-mono);font-size:11px;">5%</td><td style="font-family:var(--font-mono);font-size:11px;">5%</td><td style="font-size:11px;">≥80% of limit (4%)</td><td style="font-size:11px;">Exceeds Reg 28 limit (5%)</td><td><span class="bdg bw">4.2% — amber (watch)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- STRATEGIC RISK THEMES -->
+<div id="ra-themes" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Strategic risk themes</div>
+      <div class="ps">FY 2025 · Owner: Divan Gerber · Seven strategic themes derived from the risk register and regulatory horizon · Board presented January 2025</div>
+    </div>
+    <span class="bdg bs">FY 2025 current</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">What are strategic risk themes?</div>
+      <div class="ad">Strategic risk themes are the Board-level articulation of the Group's most significant forward-looking risk considerations — the risks that could fundamentally alter the Group's operating environment, competitive position, or regulatory standing over the next 3–5 years. They sit above the operational risk register and inform the programme's multi-year investment priorities. Each theme links to specific risks in the Group Risk Register, specific KRIs, and specific programme workstreams.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-danger);">⚖</div>
+      <div class="theme-title">Theme 1 — Regulatory transformation (COFI Act)</div>
+      <div class="theme-sub">Likelihood: High · Impact: Very High · Horizon: 2–3 years</div>
+      <div class="theme-detail">The Conduct of Financial Institutions (COFI) Act represents the most significant regulatory overhaul of South African financial services in a generation. It will require licence reclassification, enhanced TCF obligations, new disclosure standards, and conduct-of-business frameworks. The Group must be positioned for compliance before the Act's effective date, not after. Failure to prepare early creates first-mover disadvantage and regulatory scrutiny risk.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Zero tolerance for non-compliance on effective date. Low appetite for inadequate preparedness. GRC COFI workstream active — survey response due Aug 2025.</div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-warning);">⛔</div>
+      <div class="theme-title">Theme 2 — Financial crime and FATF pressure</div>
+      <div class="theme-sub">Likelihood: High · Impact: High · Horizon: 1–2 years</div>
+      <div class="theme-detail">South Africa's FATF mutual evaluation outcome and resulting action plan creates heightened AML scrutiny across all accountable institutions. The FIC is actively increasing oversight intensity. The Group operates with medium-high inherent ML/TF risk (offshore exposure, PEP client base). Any FIC adverse finding in the current environment carries outsized reputational and regulatory consequences far beyond the immediate penalty.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Zero tolerance for AML failures. Active investment in MLCO capacity and transaction monitoring quality. FIC briefings attended quarterly by MLCO.</div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-danger);">🔒</div>
+      <div class="theme-title">Theme 3 — Cyber and data security in a hostile landscape</div>
+      <div class="theme-sub">Likelihood: High · Impact: Very High · Horizon: Immediate and ongoing</div>
+      <div class="theme-detail">Ransomware, credential theft, and third-party supply chain attacks are accelerating across the SA financial sector. The Group holds highly sensitive client financial data, pension fund member records, and AML intelligence. A successful cyber attack could simultaneously trigger a POPIA data breach notification obligation, an operational loss, reputational damage, and regulatory scrutiny — a quadruple-impact event with no single recovery path.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Low appetite. IRP refresh overdue — priority. Annual penetration testing from FY2026. Zero tolerance for failure to notify on breach.</div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-warning);">🛡</div>
+      <div class="theme-title">Theme 4 — Privacy enforcement escalation (POPIA)</div>
+      <div class="theme-sub">Likelihood: High · Impact: High · Horizon: 1 year</div>
+      <div class="theme-detail">The Information Regulator has signalled a shift from a guidance-and-education stance to active enforcement. Financial services companies are a primary target. The Group's POPIA compliance stands at 78% — improving, but with 4 PIIAs outstanding and a staff privacy notice requiring urgent update. The regulator's maximum administrative penalty of R10M and the reputational impact of enforcement action make this a strategic-level risk, not merely a compliance administration task.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Zero tolerance for deliberate non-compliance. PIIA completion accelerated to Oct 2025. Target 90% by Dec 2025.</div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-info);">👥</div>
+      <div class="theme-title">Theme 5 — Key person and succession risk in GRC</div>
+      <div class="theme-sub">Likelihood: Medium · Impact: High · Horizon: Ongoing</div>
+      <div class="theme-detail">The Group's regulatory compliance depends critically on a small number of FSCA-approved Key Individuals — Divan Gerber (Head of GRC), Naledi Pieterse (Compliance Officer), and Kagiso Dlamini (MLCO). There are no qualified acting backups for either the MLCO or the Compliance Officer roles. A sudden, unplanned departure by either individual would create an immediate FSCA licence condition concern and a FICA s42A compliance breach. This is the most acute single-point-of-failure in the programme.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Low appetite. AML Analyst hire accelerated as MLCO succession investment. RE5 pathway for Risk Analyst 2. Deloitte interim identified for emergency cover.</div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-secondary);">📊</div>
+      <div class="theme-title">Theme 6 — GRC technology lag</div>
+      <div class="theme-sub">Likelihood: Certain (current state) · Impact: Medium · Horizon: Resolving</div>
+      <div class="theme-detail">At 2.3/5 maturity, the Group's GRC technology is the programme's most significant structural vulnerability. Eighty percent of processes are manual, creating risk of human error, difficulty demonstrating systematic compliance to regulators, and an inability to generate the real-time Board dashboards that modern governance requires. The GRC platform programme (R1.8M budget, go-live June 2026) is the primary strategic response. Without it, maturity beyond 3.5/5 is not achievable.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Moderate appetite for technology transition risk during implementation. Zero tolerance for indefinitely maintaining a manual-only GRC environment as the regulatory environment intensifies.</div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-icon" style="background:var(--color-background-success);">🌍</div>
+      <div class="theme-title">Theme 7 — ESG and responsible investment obligations</div>
+      <div class="theme-sub">Likelihood: Emerging · Impact: Medium-High · Horizon: 2–3 years</div>
+      <div class="theme-detail">Regulatory and market pressure for ESG integration is intensifying — FSCA has signalled that ESG factors will be incorporated into the COFI Act conduct framework, and Regulation 28 amendments may require more formal ESG consideration in investment mandates. Pension fund trustees have a fiduciary duty to members that increasingly encompasses responsible investment. The Group currently has basic ESG screening in manager selection but no formal responsible investment policy — a gap that is becoming increasingly visible to sophisticated institutional clients.</div>
+      <div class="theme-appetite">
+        <div class="ta-label">Appetite position</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Moderate appetite for responsible investment risk. ESG / Responsible Investment Policy to be developed Q1 2026 (King IV Principle 16).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPETITE CASCADE -->
+<div id="ra-cascade" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk appetite cascade</div>
+      <div class="ps">How Board-level appetite flows through every level of the organisation to individual employees · Owner: Divan Gerber · Reviewed annually</div>
+    </div>
+    <span class="bdg bs">FY 2025</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Cascade structure — Board to individual</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="padding:14px 16px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:4px solid #7F77DD;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <div style="font-size:13px;font-weight:500;">Level 1 — Board of Directors</div>
+          <span class="bdg bi">Sets appetite</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">Approves the Risk Appetite Statement annually. Defines which risk categories have zero, low, or moderate appetite. Reviews and challenges GRC's proposed thresholds. The Board's appetite reflects their judgement of what risks are acceptable in pursuit of the Group's strategic objectives.</div>
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:2px 0;">↓ translates into quantified thresholds</div>
+      <div style="padding:14px 16px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:4px solid #C4933F;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <div style="font-size:13px;font-weight:500;">Level 2 — GRC (Head of GRC)</div>
+          <span class="bdg bg2">Translates appetite</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">Divan Gerber converts Board appetite into specific, measurable tolerance thresholds and KRI limits. These thresholds are operationalised in the KRI dashboard, the compliance monitoring programme, and the risk register residual rating criteria. GRC also determines which organisational units are responsible for which appetite categories.</div>
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:2px 0;">↓ flows into BU risk registers and control design</div>
+      <div style="padding:14px 16px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:4px solid #1D9E75;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <div style="font-size:13px;font-weight:500;">Level 3 — ExCo and Department Heads</div>
+          <span class="bdg bs">Owns appetite within BU</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">Each HOD is responsible for ensuring their BU operates within the risk appetite boundaries relevant to their function. HODs design first-line controls proportionate to the risk, report on appetite status in their quarterly MSA, and escalate immediately if an appetite threshold is approached or breached. HODs cannot unilaterally accept risk above their delegated authority.</div>
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:2px 0;">↓ embedded in daily controls and decisions</div>
+      <div style="padding:14px 16px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:4px solid #4A9E3F;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <div style="font-size:13px;font-weight:500;">Level 4 — Individual employees</div>
+          <span class="bdg bs">Operates within appetite</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">Every employee makes daily decisions that carry risk implications. The appetite framework is made real through: policies and procedures that embed appetite boundaries into process, training that explains what behaviours are and are not acceptable, the whistle-blower mechanism for escalating appetite concerns, and a no-blame culture for raising genuine concerns early before they become breaches.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Appetite vs tolerance — the technical distinction</span></div>
+      <div class="blk"><div class="bt2">Risk appetite</div><div class="bb">The quantum of risk the Group is willing to accept in pursuit of its strategic objectives. Expressed qualitatively (zero / low / moderate / high). Set by the Board. Directional — tells you which way to lean in risk decisions, not the exact line.</div></div>
+      <div class="blk"><div class="bt2">Risk tolerance</div><div class="bb">The specific, quantified variation from the appetite that is acceptable before action is required. Expressed as a measurable threshold (e.g. CDD compliance rate ≥98%). Set by GRC with Board endorsement. Operational — the tripwire that triggers escalation.</div></div>
+      <div class="blk"><div class="bt2">Risk capacity</div><div class="bb">The maximum risk the Group can absorb before its ability to operate is impaired — regardless of appetite. Determined by capital adequacy, regulatory solvency requirements, and operational resilience. The capacity is the absolute ceiling; appetite is always set below the capacity ceiling.</div></div>
+      <div class="blk"><div class="bt2">Residual risk</div><div class="bb">The risk remaining after controls have been applied. Residual risk must fall within the tolerance threshold. If it does not, additional treatment is required until it does, or a Board-approved exception is granted. No residual risk may sit above the capacity limit — ever.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Appetite alignment with strategy</span></div>
+      <div class="fld"><div class="fl">Growth strategy</div><div class="fv">Moderate appetite for strategic and market risk enables the Group to pursue new investment mandates and expand the pension fund administrator client base — without taking on risks that threaten the licence or fiduciary obligations.</div></div>
+      <div class="fld"><div class="fl">Client promise</div><div class="fv">Zero tolerance for conduct and data protection risk directly protects the client relationships and trust that underpin the commercial model. A client data breach or misselling finding would be existential.</div></div>
+      <div class="fld"><div class="fl">Regulatory standing</div><div class="fv">Zero tolerance for regulatory breaches protects the Group's FSCA licence — without which there is no business. The appetite framework treats regulatory compliance as a non-negotiable precondition, not a trade-off.</div></div>
+      <div class="fld"><div class="fl">Technology investment</div><div class="fv">Moderate appetite for technology transition risk enables the R1.8M GRC platform investment — accepting short-term implementation complexity to achieve a structurally lower risk position in the medium term.</div></div>
+      <div class="fld"><div class="fl">People investment</div><div class="fv">Low appetite for succession risk drives the AML Analyst hire, RE5 pathway for Risk Analyst 2, and Deloitte interim arrangement — accepting the cost of resilience over the false economy of minimum headcount.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MONITORING AND BREACH -->
+<div id="ra-monitoring" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Appetite monitoring and breach protocol</div>
+      <div class="ps">How GRC monitors compliance with the risk appetite and responds when thresholds are approached or breached · Owner: Divan Gerber · Quarterly review · ARC reported</div>
+    </div>
+    <span class="bdg bs">Active monitoring — Jul 2025</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Threshold band definitions and response obligations</span></div>
+      <div class="tolerance-band tb-green">
+        <div class="tb-title">Green — within appetite</div>
+        <div class="tb-body">All thresholds met. Business as usual. GRC monitors at scheduled frequency (monthly / quarterly as per KRI). No additional management action required. Board informed via regular reporting cycle.</div>
+      </div>
+      <div class="tolerance-band tb-amber">
+        <div class="tb-title">Amber — approaching the limit</div>
+        <div class="tb-body">A threshold is being approached but not yet breached. Amber triggers: (1) GRC notifies the relevant HOD and Divan Gerber within 2 business days; (2) HOD prepares a written management action plan within 5 business days; (3) GRC increases monitoring frequency to weekly; (4) CEO informed at next ExCo dashboard; (5) ARC informed at next quarterly meeting.</div>
+      </div>
+      <div class="tolerance-band tb-red">
+        <div class="tb-title">Red — threshold breached</div>
+        <div class="tb-body">A tolerance threshold has been exceeded. Red triggers immediate escalation: (1) Divan Gerber notified within 2 hours of identification; (2) CEO notified within 4 hours; (3) ARC Chair notified within 24 hours — no waiting for the next scheduled meeting; (4) Mandatory written breach notification to ARC within 48 hours; (5) Treatment plan with specific remediation steps and target dates within 5 business days; (6) Weekly tracking until breach resolved; (7) Board informed at next Board meeting.</div>
+      </div>
+      <div class="tolerance-band tb-dark">
+        <div class="tb-title">Black — appetite violated (zero tolerance category)</div>
+        <div class="tb-body">A zero-tolerance risk has materialised. This is the most serious category — it indicates a fundamental governance failure. Triggers: immediate ARC Chair phone call by Divan Gerber; regulatory notification within applicable statutory deadlines; independent investigation; Board emergency meeting if the event is material; external legal counsel engaged; post-incident review by internal audit.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Current appetite status — July 2025</span></div>
+      <div class="breach-row"><div class="br-sev bs-h"></div><div class="br-body"><div class="br-title">Red — Cyber IRP overdue (18 months untested)</div><div class="br-desc">Threshold: tested within 12 months. Current: 540 days since last test. Breach date: January 2025. Remediation: IT Manager refreshing IRP — due 31 Jul 2025. ARC informed Q2 2025.</div></div><span class="bdg bd">Red</span></div>
+      <div class="breach-row"><div class="br-sev bs-m"></div><div class="br-body"><div class="br-title">Amber — KI CPD shortfall (Naledi Pieterse)</div><div class="br-desc">Threshold: all KIs with current CPD. Current: 2-hour shortfall. Remedy: FSCA-accredited webinar booked 15 Aug 2025. Deadline: 31 Aug 2025.</div></div><span class="bdg bw">Amber</span></div>
+      <div class="breach-row"><div class="br-sev bs-m"></div><div class="br-body"><div class="br-title">Amber — CDD backlog (12 clients)</div><div class="br-desc">Threshold green: 100%. Current: 94% (12 clients outstanding). MLCO remediation active — Aug 2025 target. Self-reported to FIC.</div></div><span class="bdg bw">Amber</span></div>
+      <div class="breach-row"><div class="br-sev bs-m"></div><div class="br-body"><div class="br-title">Amber — POPIA PIIA completion (43%)</div><div class="br-desc">Threshold green: all BUs complete. Current: 3 of 7 BUs done. Red threshold: below 50%. At 43% — currently red — accelerated to October 2025.</div></div><span class="bdg bd">Red</span></div>
+      <div class="breach-row"><div class="br-sev bs-m"></div><div class="br-body"><div class="br-title">Amber — Third-party DDQ (3 critical suppliers)</div><div class="br-desc">Threshold green: 100% of critical suppliers current. Current: 3 overdue. Red threshold: 3+ critical suppliers. Technically red — enhanced DDQ rollout Sep 2025.</div></div><span class="bdg bd">Red</span></div>
+      <div class="breach-row"><div class="br-sev bs-m"></div><div class="br-body"><div class="br-title">Amber — Property exposure at 22% vs 20% IPS limit</div><div class="br-desc">IPS limit: 20%. Current: 22% — technically above IPS limit. Reg 28 limit (25%) not breached. CIO implementing rebalancing — target back within IPS by Aug 2025.</div></div><span class="bdg bd">Red (vs IPS)</span></div>
+      <div class="breach-row" style="border-bottom:none;"><div class="br-sev bs-g"></div><div class="br-body"><div class="br-title">Green — Regulatory submissions, STR timeliness, sanctions, financial loss</div><div class="br-desc">All compliance submissions on time (100%). Zero confirmed sanctions hits. Zero STR deadline breaches. Operational loss YTD R1.2M vs R7.5M tolerance.</div></div><span class="bdg bs">Green</span></div>
+
+      <div style="margin-top:12px;padding:10px;background:var(--color-background-warning);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-warning);">Summary: 3 thresholds technically red (IRP, POPIA PIIA, DDQ, property IPS) — all with active treatment plans and known target dates. GRC classifies the overall risk appetite position as amber rather than red given the absence of any zero-tolerance category breach and the directional improvement trend in all amber/red items. ARC concurred at Q2 2025 meeting.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showRA(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ra-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
